@@ -32,7 +32,7 @@ button:disabled{opacity:.42;cursor:default}
 #appel{position:absolute;left:0;right:0;bottom:max(34px,calc(env(safe-area-inset-bottom) + 24px));margin:0;opacity:0;font-size:clamp(13px,1.9vmin,17px);font-weight:300;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;text-align:center}#intro.attend #appel{opacity:.85;animation:appel 2.6s ease-in-out infinite}@keyframes appel{0%,100%{opacity:.25}50%{opacity:1}}#intro.attend #cT{animation:none!important}
 #load{position:absolute;left:50%;transform:translateX(-50%);bottom:max(24px,calc(env(safe-area-inset-bottom) + 14px));width:min(260px,60vw)!important;text-align:center}#load p{margin:0;font-size:13px;font-weight:300;letter-spacing:.06em;color:#ffffffa6}#load .lb{height:1px;background:#ffffff26;margin-top:9px}#load .lb u{background:#fff;transition:width .3s}
 </style>
-<div id="intro"><div id="logo" role="img" aria-label="Les aventuriers de la guilde de Clifftop"><canvas id="cH"></canvas><canvas id="cT"></canvas><i id="bec"></i></div><p id="appel">Toucher pour continuer</p><small id="ver">v0.22</small>
+<div id="intro"><div id="logo" role="img" aria-label="Les aventuriers de la guilde de Clifftop"><canvas id="cH"></canvas><canvas id="cT"></canvas><i id="bec"></i></div><p id="appel">Toucher pour continuer</p><small id="ver">v0.23</small>
 <div id="load"><p id="wait" role="status">Chargement…</p><div class="lb"><u id="lb"></u></div></div></div>
 <script>
 // le titre s'écrit : chaque pixel connaît sa lettre et l'instant où il est tracé
@@ -172,7 +172,9 @@ input[type=range]{accent-color:var(--red);height:44px;width:100%}
 .scr{max-width:none}#title h1{font-size:clamp(25px,8.6vh,32px)}#title{gap:clamp(5px,2.2vh,10px)}#reg{grid-template-columns:repeat(4,max-content);gap:6px}#reg img{display:none}#reg button{padding:3px 9px}#chL{grid-template-columns:repeat(3,minmax(0,1fr))}#chL img{aspect-ratio:16/8.5}#chL:has(:nth-child(2):last-child) img{aspect-ratio:auto;width:100%;height:min(150px,38vh);object-fit:cover}
 }
 @media(max-height:500px),(max-width:560px){#game:not(.duel) #foes>button{width:112px}#game:not(.duel) #foes i{font-size:13.5px}}
+@media(max-height:500px),(max-width:560px){#game #acts.cinq button{min-height:42px;padding:3px 9px}#acts.cinq small{-webkit-line-clamp:1;font-size:12px}}
 @media(max-height:500px) and (min-width:561px){#game:not(.duel) #menu{width:min(292px,35vw)}#game:not(.duel) #foes>button{width:min(116px,18vw)}#game:not(.duel) #acts{grid-template-columns:minmax(0,1fr);gap:4px}#game:not(.duel) #acts button{min-height:41px;padding:3px 10px}#game:not(.duel) #acts small{display:none}#game:not(.duel) #menu nav button{min-height:40px}#game:not(.duel) .card{grid-template-columns:minmax(0,1fr) auto;align-items:baseline;padding:4px 8px 5px;width:min(142px,19vw)}#game:not(.duel) .card em{font-size:12.5px}#game:not(.duel) .card small{grid-column:1/-1;line-height:1.1}#game:not(.duel) .card small span{display:none}#game:not(.duel):not(.defending) #log small,#game:not(.duel):not(.defending) #log span{display:none}}
+@media(max-height:500px) and (min-width:561px){#game:not(.duel) #acts.cinq{gap:3px}#game:not(.duel) #acts.cinq button{min-height:36px;padding:1px 10px}}
 @media(max-width:560px){
 #log{top:calc(var(--st) + 92px);width:94vw}.duel #log{top:calc(var(--st) + 92px)}.duel #foes>button{top:calc(var(--st) + 50px);width:calc(100vw - 24px)}
 #party{left:8px;right:8px;bottom:var(--sb);gap:5px}.card{flex:1;width:auto}
@@ -184,5 +186,5 @@ input[type=range]{accent-color:var(--red);height:44px;width:100%}
 </style>
 <script type="module">
 const w=document.getElementById('wait');const slow=setTimeout(()=>0,7000);
-import('./jeu.js?v=22').then(()=>clearTimeout(slow)).catch(e=>{clearTimeout(slow);console.error(e);window.introFin?.();w.textContent="Le jeu n'a pas pu démarrer. Recharge la page ; si cela persiste, vérifie que Safari est à jour. ("+e.message+")"});
+import('./jeu.js?v=23').then(()=>clearTimeout(slow)).catch(e=>{clearTimeout(slow);console.error(e);window.introFin?.();w.textContent="Le jeu n'a pas pu démarrer. Recharge la page ; si cela persiste, vérifie que Safari est à jour. ("+e.message+")"});
 </script></body></html>
