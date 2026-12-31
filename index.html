@@ -183,5 +183,5 @@ input[type=range]{accent-color:var(--red);height:44px;width:100%}
 </style>
 <script type="module">
 const w=document.getElementById('wait');const slow=setTimeout(()=>0,7000);
-import('./jeu.js').then(()=>clearTimeout(slow)).catch(e=>{clearTimeout(slow);console.error(e);window.introFin?.();w.textContent="Le jeu n'a pas pu démarrer. Recharge la page ; si cela persiste, vérifie que Safari est à jour. ("+e.message+")"});
+import('./jeu.js?v=17').then(()=>clearTimeout(slow)).catch(e=>{clearTimeout(slow);console.error(e);window.introFin?.();w.textContent="Le jeu n'a pas pu démarrer. Recharge la page ; si cela persiste, vérifie que Safari est à jour. ("+e.message+")"});
 </script></body></html>
